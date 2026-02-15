@@ -1,35 +1,40 @@
 export interface EditResponse {
-  images?: Array<{ url: string }>;
-  image?: { url: string };
+	images?: Array<{ url: string }>;
+	image?: { url: string };
 }
 
 export interface ApiError {
-  error: string;
-  details?: string;
-  timestamp?: string;
+	error: string;
+	details?: string;
+	timestamp?: string;
 }
 
-export type Mode = 'edit' | 'generate';
+export type Mode = "edit" | "generate";
 
-export type ModelId = 'nano' | 'pro';
+export type ModelId = "nano" | "pro";
 
 export interface EditImageParams {
-  image: Blob;
-  prompt: string;
-  negativePrompt?: string;
-  model?: ModelId;
+	image: Blob;
+	prompt: string;
+	negativePrompt?: string;
+	model?: ModelId;
 }
 
 export interface InpaintImageParams {
-  image: Blob | string;
-  mask: Blob | string;
-  prompt: string;
+	image: Blob | string;
+	mask: Blob | string;
+	prompt: string;
 }
 
 export interface GenerateImageParams {
-  prompt: string;
-  negativePrompt?: string;
-  width?: number;
-  height?: number;
-  model?: ModelId;
+	prompt: string;
+	negativePrompt?: string;
+	width?: number;
+	height?: number;
+	model?: ModelId;
+}
+
+export interface SegmentationResponse {
+	individual_masks?: Array<{ url: string }>;
+	segmented_images?: Array<{ url: string }>;
 }
